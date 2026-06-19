@@ -1,0 +1,32 @@
+<!-- password checker component -->
+<div class="wrapper">
+    <div class="pwned-password-checker">
+        <h2>Password Pwned Checker</h2>
+        <p>Check if your password has been compromised in data breaches</p>
+        
+        <div class="password-checker">
+            <input 
+                type="password" 
+                placeholder="Enter your password" 
+                [(ngModel)]="password" 
+                (input)="onPasswordInput()"
+            />
+            <button (click)="checkPassword()">Check Pwned</button>
+        </div>
+
+        <div *ngIf="passwordStatus!==null">
+            <p *ngIf="passwordStatus===true" 
+                class="compromised">
+                Your password has been compromised!
+            </p>
+            <p *ngIf="passwordStatus===false" 
+                class="safe">
+                Your password is safe!
+            </p>
+            <p *ngIf="passwordStatus==='error'" class="error">
+                Error checking password. Please try again.
+            </p>
+        </div>
+    
+    </div>
+</div>
